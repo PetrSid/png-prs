@@ -1,9 +1,72 @@
 #include <stdio.h>
+#include <string.h>
+
+/**/
+#include "prs.h"
+
+
+#define COUNT_FILES 100
+
+
+void run_test();
+
 
 int main()
 {
-    printf("\nHello PNG-PRS:\n");
+
+    // png_t my_png_file;
+    // png_prs(&my_png_file, path);
+    // fprintf(stdout, "%d\n", my_png_file.is_png);
+    // path to file
+    // const char* fname, 
+    // printf("\nHello PNG-PRS:\n");
     return 0;
+}
+
+void run_test()
+{
+    const char* path_to_title = "data/title.txt";
+
+    FILE* ft = fopen(path_to_title, "r");
+    if (!ft) { return -1; }
+
+
+    char* fnames[COUNT_FILES];
+    char buffer[256];
+
+    int idx = 0;
+    while (fgets(buffer, sizeof(buffer), ft) != NULL) 
+    {
+        if(idx >= COUNT_FILES) { break; }
+
+        buffer[strcspn(buffer, "\n")] = '\0';
+        fnames[idx] = strdup(buffer);
+
+        idx++;
+    }fclose(ft);
+
+
+    // проверка 
+    // read_dir(dir_to_img);
+
+
+
+    const char* dir_path = "data/img/";
+
+    char path[128] = {0};
+
+    png_t tmp_p;
+
+    for (size_t i = 0; i < idx; i++)
+    {
+        strcat(path, dir_path);
+        strcat(path, fnames[i]);
+
+
+        // парсинг и тп
+        png_prs(&tmp_p, path);
+        memset(path, 0, sizeof(path));
+    }
 }
 
 
