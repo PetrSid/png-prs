@@ -1,11 +1,19 @@
 #ifndef PARSER_H_
 #define PARSER_H_
 
-
-#define PNG_SGN_LE 0x0A1A0A0D474E5089LL
-
 #define MAX_DATA_SIZE 65536
+#define PNG_SGN_LE    0x0A1A0A0D474E5089ULL
 #define LEN_TITLE     128
+#define LEN_BUF       4096
+
+
+
+
+#define PNG_IHDR 0x52444849u // заголовок изображения (Image Header)
+#define PNG_PLTE 0x45544C50u // таблица палитры (Palette)
+#define PNG_IDAT 0x54414449u // сжатые данные изображения (Image Data)
+#define PNG_IEND 0x444E4549u // конец файла (Image Trailer)
+
 
 #include <stdint.h>
 #include <stdbool.h>

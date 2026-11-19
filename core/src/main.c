@@ -5,7 +5,7 @@
 #include "prs.h"
 
 
-#define COUNT_FILES 100
+// #define COUNT_FILES 100
 
 
 void run_test();
@@ -14,15 +14,21 @@ void run_test();
 int main()
 {
 
-    // png_t my_png_file;
-    // png_prs(&my_png_file, path);
+    png_t mpng = {0};
+    png_prs(&mpng, "test");
+
+
+
+    
     // fprintf(stdout, "%d\n", my_png_file.is_png);
     // path to file
     // const char* fname, 
     // printf("\nHello PNG-PRS:\n");
+    
     return 0;
 }
 
+/*
 void run_test()
 {
     const char* path_to_title = "data/title.txt";
@@ -68,7 +74,7 @@ void run_test()
         memset(path, 0, sizeof(path));
     }
 }
-
+*/
 
 // #include <stdio.h>
 // #include <malloc.h>
