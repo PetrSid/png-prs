@@ -1,14 +1,17 @@
 #ifndef PARSER_H_
 #define PARSER_H_
 
-#define MAX_DATA_SIZE 65536
 #define PNG_SGN_LE    0x0A1A0A0D474E5089ULL
+
+#define MAX_DATA_SIZE 4096
+
 #define LEN_TITLE     128
-#define LEN_BUF       4096
+
+// #define LEN_BUF       4096
 
 
 
-
+/* PNG CHUNKS */
 #define PNG_IHDR 0x52444849u // заголовок изображения (Image Header)
 #define PNG_PLTE 0x45544C50u // таблица палитры (Palette)
 #define PNG_IDAT 0x54414449u // сжатые данные изображения (Image Data)
@@ -37,7 +40,7 @@ typedef struct
 
     /* Raw chunk data buffer */
     uint8_t data[MAX_DATA_SIZE];    
-
+    
 } PNG_Chunks;
 
 
